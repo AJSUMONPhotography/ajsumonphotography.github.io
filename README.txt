@@ -1,19 +1,8 @@
-AJSUMON Blog — starter website
+AJSUMON Photography Website — About Me Update
+================================================
 
-Included: index.html (responsive single-page blog template).
+Upload all files in this folder to the root of your GitHub Pages repository.
+Replace the existing index.html when prompted, then click Commit changes.
 
-How to preview:
-1. Extract the ZIP.
-2. Open index.html in a browser.
-
-How to publish free:
-- Create a GitHub account and a new repository named username.github.io, upload index.html, then enable GitHub Pages in repository settings; or
-- Use a free static hosting service and upload the extracted files.
-
-Before publishing:
-- Replace hello@example.com with your email.
-- Add your real social media links and photos.
-- Edit the sample post text with your own articles.
-- A free hosting URL is usually provided; a custom domain may cost money.
-
-This is a starter template, not yet a published live website.
+This update improves the About Me section and keeps the existing profile photo
+and gallery images. Keep all image files in the repository root alongside index.html.
