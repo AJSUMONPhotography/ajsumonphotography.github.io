@@ -60,7 +60,14 @@ section{padding:62px 0}.section-head{display:flex;align-items:end;justify-conten
 <article class="card gallery-card"><img class="gallery-photo" src="gallery-butterfly-flower.webp" alt="Butterfly resting on a white flower"><div class="card-body"><div class="tag">Wildlife · Nature</div><h3>ফুলের পাশে প্রজাপতি</h3><p>একটি ছোট্ট মুহূর্ত, প্রকৃতির এক অনন্য দৃশ্য।</p></div></article>
 <article class="card gallery-card"><img class="gallery-photo" src="gallery-white-flower.webp" alt="Delicate white flowers against a dark green background"><div class="card-body"><div class="tag">Flora · Nature</div><h3>সাদা ফুলের মায়া</h3><p>সবুজের মাঝে সাদা ফুলের শান্ত সৌন্দর্য।</p></div></article>
 </div></div></section>
-<section class="contact" id="contact"><div class="wrap"><div class="eyebrow">Let's connect</div><h2>Have a story to share?</h2><p>আপনার মতামত বা কাজের বিষয়ে যোগাযোগ করতে পারেন। এখানে নিজের ইমেইল ও সোশ্যাল লিংক যোগ করুন।<a class="btn primary" href="https://mail.google.com/mail/?view=cm&fs=1&to=ajmulhossain71@gmail.com" target="_blank">EMAIL ME →</a>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="eyebrow">Let's connect</div>
+    <h2>Have a story to share?</h2>
+    <p>আপনার মতামত বা কাজের বিষয়ে যোগাযোগ করতে পারেন। এখানে নিজের ইমেইল ও সোশ্যাল লিংক যোগ করুন।</p>
+    <a class="btn primary" href="https://mail.google.com/mail/?view=cm&fs=1&to=ajmulhossain71@gmail.com" target="_blank">EMAIL ME →</a>
+  </div>
+</section>
 <footer>
   <div class="wrap foot">
     <span>© 2026 <span class="gold">AJSUMON</span>. All rights reserved.</span>
@@ -68,7 +75,8 @@ section{padding:62px 0}.section-head{display:flex;align-items:end;justify-conten
     <span>Visitors: <strong id="visitor-count">Loading...</strong></span>
   </div>
 </footer>
-  <script>
+
+<script>
 fetch("https://ajsumon-visitor-counter.ajhsumon.workers.dev/api/visit")
   .then(response => response.json())
   .then(data => {
