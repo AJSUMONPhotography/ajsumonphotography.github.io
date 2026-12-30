@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AJSUMON Photography | Admin</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080808;color:#eee;font-family:Arial,sans-serif;padding:25px}
+.container{max-width:650px;margin:50px auto;background:#151515;padding:30px;border:1px solid #b99745;border-radius:15px}
+h1{color:#d6b45b;text-align:center}
+p{text-align:center;color:#aaa}
+input,button{width:100%;padding:14px;margin:10px 0;border-radius:7px;font-size:16px}
+input{background:#222;color:white;border:1px solid #555}
+button{background:#c5a34d;color:#111;border:0;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5}
+#status{color:#d6b45b;text-align:center;overflow-wrap:anywhere}
+#uploadArea{display:none}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>AJSUMON Photography</h1>
+<p>Admin Photo Upload</p>
+
+<div id="loginArea">
+<input type="password" id="password" placeholder="Admin Password">
+<button id="loginBtn" onclick="login()">Login</button>
+</div>
+
+<div id="uploadArea">
+<input type="file" id="photo" accept="image/*">
+<button id="uploadBtn" onclick="uploadPhoto()">Upload Photo</button>
+</div>
+
+<div id="status"></div>
+</div>
+
+<script>
+const API = "https://ajsumon-visitor-counter.ajhsumon.workers.dev";
+
+let adminPassword = "";
+
+async function login(){
+  const password = document.getElementById("password").value;
+  if(!password){
+    document.getElementById("status").textContent="পাসওয়ার্ড লিখুন";
+    return;
+  }
+
+  adminPassword = password;
+
+  // Password is verified by the Worker during upload.
+  document.getElementById("loginArea").style.display="none";
+  document.getElementById("uploadArea").style.display="block";
+  document.getElementById("status").textContent="Login ready. ছবি নির্বাচন করুন।";
+}
+
+async function uploadPhoto(){
+  const file = document.getElementById("photo").files[0];
+  const status = document.getElementById("status");
+  const button = document.getElementById("uploadBtn");
+
+  if(!file){
+    status.textContent="আগে একটি ছবি নির্বাচন করুন।";
+    return;
+  }
+
+  const form = new FormData();
+  form.append("file",file);
+
+  button.disabled=true;
+  status.textContent="ছবি আপলোড হচ্ছে...";
+
+  try{
+    const response = await fetch(API + "/api/upload",{
+      method:"POST",
+      headers:{"Authorization":"Bearer " + adminPassword},
+      body:form
+    });
+
+    const result = await response.json();
+
+    if(!response.ok) throw new Error(result.error || "Upload failed");
+
+    status.textContent="ছবি সফলভাবে আপলোড হয়েছে!";
+    document.getElementById("photo").value="";
+  }catch(error){
+    status.textContent="সমস্যা: " + error.message;
+  }finally{
+    button.disabled=false;
+  }
+}
+</script>
+</body>
+</html>
