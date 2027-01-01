@@ -82,16 +82,18 @@ async function uploadPhoto(){
 
     const result = await response.json();
 
-    if(!response.ok) throw new Error(result.error || "Upload failed");
+    if(!response.ok){
+      throw new Error(
+        result.details || result.error || "Upload failed"
+      );
+    }
 
     status.textContent="ছবি সফলভাবে আপলোড হয়েছে!";
     document.getElementById("photo").value="";
+
   }catch(error){
     status.textContent="সমস্যা: " + error.message;
   }finally{
     button.disabled=false;
   }
 }
-</script>
-</body>
-</html>
